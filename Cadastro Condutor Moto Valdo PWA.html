@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Condutor | Moto Valdo</title>
+
+    <!-- Conexão com o Tailwind CSS CDN para Estilização Rápida e Responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração do Tema Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mv-primary': '#0C4A6E', /* Azul Escuro */
+                        'mv-secondary': '#D97706', /* Laranja */
+                        'mv-accent': '#34D399', /* Verde */
+                        'mv-background': '#f0f4f8', /* Fundo Claro */
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Links para arquivos PWA -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body class="bg-mv-background min-h-screen p-4 sm:p-8">
+
+    <!-- Container Principal Centralizado -->
+    <div class="max-w-xl mx-auto bg-white shadow-2xl rounded-xl p-6 sm:p-10 border-t-8 border-mv-primary">
+        
+        <!-- Cabeçalho e Logo -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-mv-primary">Moto Valdo</h1>
+            <h2 class="text-xl text-gray-600 mt-1">Cadastro do Condutor - Monte Alegre, Pará</h2>
+            <p class="mt-4 text-sm text-mv-primary font-semibold border-b pb-2">Seu cadastro rápido e seguro para começar a rodar!</p>
+        </header>
+
+        <!-- Formulário de Cadastro -->
+        <form id="cadastroForm" class="space-y-6">
+
+            <!-- 1. Dados Pessoais e Documentos -->
+            <div class="space-y-4 border-b pb-6">
+                <h3 class="text-xl font-bold text-gray-700 border-l-4 border-mv-accent pl-3">Documentação e Dados Pessoais</h3>
+
+                <!-- Nome Completo -->
+                <div>
+                    <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo <span class="text-red-500">*</span></label>
+                    <input type="text" id="nome" name="nome" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:ring-mv-primary focus:border-mv-primary sm:text-sm"
+                           placeholder="Seu nome completo">
+                </div>
+                
+                <!-- CPF -->
+                <div>
+                    <label for="cpf" class="block text-sm font-medium text-gray-700">CPF <span class="text-red-500">*</span></label>
+                    <input type="text" id="cpf" name="cpf" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:ring-mv-primary focus:border-mv-primary sm:text-sm"
+                           placeholder="000.000.000-00" maxlength="14">
+                </div>
+
+                <!-- CNH (Opcional, mas detalhado se preenchido) -->
+                <div>
+                    <label for="cnh" class="block text-sm font-medium text-gray-700">Número da CNH (Opcional)</label>
+                    <input type="text" id="cnh" name="cnh" 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:ring-mv-primary focus:border-mv-primary sm:text-sm"
+                           placeholder="Registro da CNH">
+                    <p class="text-xs text-gray-500 mt-1">Preencha apenas se possuir CNH ativa. Não é obrigatório para o cadastro, mas é recomendado.</p>
+                </div>
+
+                <!-- Foto Facial (Selfie) -->
+                <div>
+                    <label for="fotoFacial" class="block text-sm font-medium text-gray-700">Foto Facial (Selfie) <span class="text-red-500">*</span></label>
+                    <label id="fotoFacial-label" for="fotoFacial" class="mt-1 flex items-center justify-center w-full h-24 border-2 border-dashed border-gray-300 rounded-md bg-gray-50 text-gray-500 transition duration-150 ease-in-out hover:border-mv-primary">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.805-1.207A2 2 0 0110.875 3h2.25A2 2 0 0115.15 4.903l.805 1.207a2 2 0 001.664.89H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <span>Clique para enviar sua Selfie/Foto Facial (Max 2MB)</span>
+                    </label>
+                    <input type="file" id="fotoFacial" name="fotoFacial" accept="image/*" required class="hidden">
+                    <p id="fotoFacial-status" class="text-sm mt-1 text-mv-accent"></p>
+                </div>
+            </div>
+
+            <!-- 2. Contato e Endereço -->
+            <div class="space-y-4 border-b pb-6">
+                <h3 class="text-xl font-bold text-gray-700 border-l-4 border-mv-accent pl-3">Contato e Residência</h3>
+                
+                <!-- WhatsApp (Obrigatório) -->
+                <div>
+                    <label for="whatsapp" class="block text-sm font-medium text-gray-700">WhatsApp para Contato <span class="text-red-500">*</span></label>
+                    <input type="text" id="whatsapp" name="whatsapp" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:ring-mv-accent focus:border-mv-accent sm:text-sm"
+                           placeholder="(93) 9 9999-9999" maxlength="15">
+                    <p class="text-xs text-mv-secondary mt-1">Este contato será usado para todas as comunicações essenciais.</p>
+                </div>
+
+                <!-- Endereço Residencial -->
+                <div>
+                    <label for="endereco" class="block text-sm font-medium text-gray-700">Endereço Residencial <span class="text-red-500">*</span></label>
+                    <input type="text" id="endereco" name="endereco" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:ring-mv-primary focus:border-mv-primary sm:text-sm"
+                           placeholder="Rua, Número, Bairro, Cidade">
+                    <p class="text-xs text-gray-500 mt-1">Monte Alegre, Pará - Brasil</p>
+                </div>
+            </div>
+
+            <!-- 3. Detalhes da Moto -->
+            <div class="space-y-4 pb-6">
+                <h3 class="text-xl font-bold text-gray-700 border-l-4 border-mv-accent pl-3">Dados da Motocicleta</h3>
+
+                <!-- Modelo da Moto -->
+                <div>
+                    <label for="modeloMoto" class="block text-sm font-medium text-gray-700">Modelo da Moto <span class="text-red-500">*</span></label>
+                    <input type="text" id="modeloMoto" name="modeloMoto" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:ring-mv-primary focus:border-mv-primary sm:text-sm"
+                           placeholder="Ex: Honda Pop 110i, Yamaha Factor 150">
+                </div>
+
+                <!-- Placa da Moto -->
+                <div>
+                    <label for="placaMoto" class="block text-sm font-medium text-gray-700">Placa da Moto <span class="text-red-500">*</span></label>
+                    <input type="text" id="placaMoto" name="placaMoto" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:ring-mv-primary focus:border-mv-primary sm:text-sm"
+                           placeholder="AAA-0000 ou AAA0A00" maxlength="8">
+                </div>
+            </div>
+
+            <!-- Placeholder para o Mapa (Leaflet/OpenStreetMap) -->
+            <div class="pt-4">
+                <h3 class="text-lg font-bold text-gray-700 mb-2">Localização (Preparo para Mapa)</h3>
+                <div id="mapa-container">
+                    <p class="text-gray-500 italic">Espaço reservado para o mapa Leaflet/OpenStreetMap. Será integrado via JS para confirmar a localização residencial.</p>
+                </div>
+            </div>
+            
+            <!-- Botão de Envio -->
+            <div>
+                <button type="submit" id="submitBtn"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-lg text-lg font-medium text-white bg-mv-secondary hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-mv-secondary transition duration-150 ease-in-out">
+                    Cadastrar Condutor
+                </button>
+            </div>
+            
+            <!-- Mensagem de Segurança -->
+            <p class="text-center text-xs text-gray-500 pt-4">Seu cadastro é bem fácil e seguro. Todos os dados serão enviados criptografados ao Painel Administrativo.</p>
+
+        </form>
+    </div>
+
+    <!-- Caixa de Mensagem (Modal Customizado para substituir alert) -->
+    <div id="message-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+        <div id="message-box" class="bg-white rounded-lg p-6">
+            <h4 id="message-title" class="text-xl font-bold mb-3 text-mv-primary"></h4>
+            <p id="message-body" class="mb-4 text-gray-700"></p>
+            <button id="message-close" class="w-full py-2 bg-mv-primary text-white rounded-md hover:bg-mv-secondary">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Script principal -->
+    <script src="app.js"></script>
+
+</body>
+</html>

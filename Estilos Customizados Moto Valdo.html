@@ -1,0 +1,77 @@
+/*
+  Arquivo style.css: Estilos customizados
+  Este PWA usa principalmente Tailwind CSS (carregado no index.html),
+  mas este arquivo é para estilos específicos ou overrides.
+*/
+
+/* Importa a fonte Inter do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+:root {
+    --color-primary: #0C4A6E; /* Cor Azul Escuro, tema principal */
+    --color-secondary: #D97706; /* Cor Laranja, destaque/botão de ação */
+    --color-accent: #34D399; /* Cor Verde, sucesso/segurança */
+    --color-background: #f0f4f8; /* Fundo claro */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+}
+
+/* Estilo para focar campos de input de forma mais marcante */
+input:focus, textarea:focus, select:focus {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(12, 74, 110, 0.5) !important; /* Cor primária com transparência */
+    outline: none;
+}
+
+/* Estilo para o campo de upload de foto */
+#fotoFacial-label {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#fotoFacial-label:hover {
+    background-color: rgba(12, 74, 110, 0.1);
+}
+
+/* Estilo para o mapa (placeholder) */
+#mapa-container {
+    height: 300px; /* Altura padrão para o mapa */
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin-top: 1rem;
+    background-color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+}
+
+/* Estilo para a caixa de mensagem/modal (substituindo o alert) */
+#message-box {
+    z-index: 1000;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 300px;
+    padding: 1.5rem;
+    background-color: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-radius: 0.75rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -60%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Responsividade de fonte no formulário */
+@media (max-width: 640px) {
+    .text-3xl { font-size: 2rem; }
+    .text-xl { font-size: 1.15rem; }
+}

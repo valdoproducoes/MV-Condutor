@@ -1,0 +1,254 @@
+// URL Base da API para Node.js/MongoDB - Placeholder para o Painel Administrativo
+const API_BASE_URL = 'https://sua-api-node-mongodb.com/api/v1/condutores'; 
+const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
+
+// =========================================================================
+// FUNÇÕES AUXILIARES DE UI (Substituindo alert/confirm)
+// =========================================================================
+
+/**
+ * Exibe um modal customizado de mensagem.
+ * @param {string} title Título da mensagem.
+ * @param {string} body Corpo da mensagem.
+ * @param {boolean} success Se for sucesso, usa a cor verde.
+ */
+function showMessage(title, body, success = false) {
+    const overlay = document.getElementById('message-overlay');
+    const titleEl = document.getElementById('message-title');
+    const bodyEl = document.getElementById('message-body');
+
+    titleEl.textContent = title;
+    bodyEl.innerHTML = body;
+    
+    // Altera a cor do título e do botão para o tema primário ou de sucesso
+    titleEl.classList.remove('text-red-500', 'text-mv-primary');
+    titleEl.classList.add(success ? 'text-mv-accent' : 'text-mv-primary');
+    
+    overlay.classList.remove('hidden');
+}
+
+document.getElementById('message-close').addEventListener('click', () => {
+    document.getElementById('message-overlay').classList.add('hidden');
+});
+
+
+// =========================================================================
+// PWA E SERVICE WORKER REGISTRATION
+// =========================================================================
+
+window.onload = () => {
+    // 1. Registro do Service Worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+            .then(reg => {
+                console.log('Service Worker registrado com sucesso:', reg.scope);
+            })
+            .catch(error => {
+                console.error('Falha no registro do Service Worker:', error);
+            });
+    }
+
+    // 2. Inicialização do Formulário e Listeners
+    initializeFormListeners();
+
+    // 3. Inicialização do Mapa (Placeholder)
+    initializeMapPlaceholder();
+};
+
+/**
+ * Adiciona listeners para formatação de inputs e envio.
+ */
+function initializeFormListeners() {
+    const form = document.getElementById('cadastroForm');
+    const cpfInput = document.getElementById('cpf');
+    const whatsappInput = document.getElementById('whatsapp');
+    const placaMotoInput = document.getElementById('placaMoto');
+    const fotoInput = document.getElementById('fotoFacial');
+    const fotoStatus = document.getElementById('fotoFacial-status');
+
+    // MÁSCARA CPF
+    cpfInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 9) {
+            value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+        } else if (value.length > 6) {
+            value = value.replace(/(\d{3})(\d{3})(\d{3})/, '$1.$2.$3');
+        } else if (value.length > 3) {
+            value = value.replace(/(\d{3})(\d{3})/, '$1.$2');
+        } else if (value.length > 0) {
+            value = value.replace(/(\d{3})/, '$1');
+        }
+        e.target.value = value;
+    });
+
+    // MÁSCARA WHATSAPP (com DDD)
+    whatsappInput.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 10) {
+            value = value.replace(/^(\d{2})(\d{1})(\d{4})(\d{4})$/, '($1) $2 $3-$4');
+        } else if (value.length > 6) {
+            value = value.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2-$3');
+        } else if (value.length > 2) {
+            value = value.replace(/^(\d{2})(\d+)/, '($1) $2');
+        }
+        e.target.value = value;
+    });
+
+    // MÁSCARA PLACA (padrão Mercosul opcionalmente)
+    placaMotoInput.addEventListener('input', (e) => {
+        let value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        // Padrão antigo ou novo Mercosul
+        if (value.length > 3 && value.length <= 7) {
+            value = value.slice(0, 3) + '-' + value.slice(3);
+        }
+        e.target.value = value.substring(0, 8); // Max 8 caracteres formatados
+    });
+    
+    // VALIDAÇÃO DE ARQUIVO (FOTO)
+    fotoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            if (file.size > MAX_FILE_SIZE) {
+                fotoStatus.textContent = 'Erro: Arquivo muito grande! Máximo 2MB.';
+                fotoStatus.classList.remove('text-mv-accent');
+                fotoStatus.classList.add('text-red-500');
+                e.target.value = ''; // Limpa o campo
+            } else {
+                fotoStatus.textContent = `Arquivo selecionado: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                fotoStatus.classList.remove('text-red-500');
+                fotoStatus.classList.add('text-mv-accent');
+            }
+        } else {
+            fotoStatus.textContent = '';
+        }
+    });
+
+    // ENVIO DO FORMULÁRIO
+    form.addEventListener('submit', handleFormSubmit);
+}
+
+/**
+ * Simula a inicialização do mapa (Leaflet/OpenStreetMap)
+ */
+function initializeMapPlaceholder() {
+    // ESTE É UM PLACEHOLDER
+    // Para integrar o Leaflet, você precisaria:
+    // 1. Carregar os scripts e CSS do Leaflet no index.html
+    // 2. Criar uma div com id="map" (ou usar #mapa-container)
+    // 3. Adicionar o código real de inicialização do Leaflet aqui:
+    /*
+    
+    // Exemplo de código Leaflet (PRECISA CARREGAR O LEAFLET CDN NO HTML!)
+    const mapDiv = document.getElementById('mapa-container');
+    mapDiv.innerHTML = ''; // Limpa o placeholder de texto
+    
+    const map = L.map('mapa-container').setView([-2.53333, -54.9667], 13); // Coordenadas de Monte Alegre/PA
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // L.marker([-2.53333, -54.9667]).addTo(map)
+    //    .bindPopup('Sua Localização Aproximada.')
+    //    .openPopup();
+    */
+    console.log("Placeholder de inicialização do Mapa Leaflet/OSM concluído.");
+}
+
+
+// =========================================================================
+// ENVIO E INTEGRAÇÃO COM O BACKEND
+// =========================================================================
+
+/**
+ * Manipula o envio do formulário, validando e simulando o envio à API.
+ * @param {Event} e Evento de submissão do formulário.
+ */
+async function handleFormSubmit(e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Simple validation for required fields not covered by HTML5 'required'
+    const fotoInput = document.getElementById('fotoFacial');
+    if (!fotoInput.files.length) {
+        showMessage('Atenção', 'A Foto Facial é obrigatória para a validação do condutor.', false);
+        return;
+    }
+
+    // Coleta dos dados do formulário
+    const formData = new FormData(form);
+    const condutorData = {};
+    formData.forEach((value, key) => {
+        if (key !== 'fotoFacial') {
+            condutorData[key] = value.trim();
+        }
+    });
+
+    // Adiciona o status da CNH
+    condutorData.cnhRegistrada = condutorData.cnh ? 'Sim' : 'Não';
+    
+    // A foto deve ser enviada como um arquivo binário (FormData) ou Base64 (JSON)
+    // Vamos simular o envio de FormData, que é o padrão para arquivos.
+
+    console.log('Dados a serem enviados (excluindo o arquivo):', condutorData);
+
+    // Desativa o botão e mostra feedback
+    submitBtn.textContent = 'Enviando Cadastro...';
+    submitBtn.disabled = true;
+    submitBtn.classList.replace('bg-mv-secondary', 'bg-gray-400');
+
+    // Simulação do Envio à API (Node.js + MongoDB)
+    try {
+        console.log(`Simulando POST para a API: ${API_BASE_URL}`);
+
+        // --- Início do Bloco de Integração Real ---
+        /*
+        
+        // CÓDIGO REAL DE REQUISIÇÃO PARA O BACKEND (Node.js + MongoDB)
+        
+        // Para enviar a foto, use FormData no fetch
+        const response = await fetch(API_BASE_URL, {
+            method: 'POST',
+            // Não defina Content-Type, o navegador o fará automaticamente com o Boundary
+            body: formData, 
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || 'Falha ao processar o cadastro no servidor.');
+        }
+
+        const result = await response.json();
+        // --- Fim do Bloco de Integração Real ---
+        */
+       
+        // Simulação de delay para visualização do loading
+        await new Promise(resolve => setTimeout(resolve, 2000)); 
+
+        // Sucesso na Simulação
+        showMessage(
+            'Cadastro Enviado com Sucesso!', 
+            `Parabéns, ${condutorData.nome.split(' ')[0]}! Seu cadastro foi recebido com sucesso. Aguarde a validação pelo Painel Administrativo.`, 
+            true
+        );
+
+        // Limpar formulário após sucesso
+        form.reset();
+        document.getElementById('fotoFacial-status').textContent = '';
+
+    } catch (error) {
+        console.error('Erro no Envio:', error.message);
+        showMessage('Erro no Cadastro', 'Não foi possível completar o cadastro. Por favor, tente novamente ou verifique sua conexão. Detalhe: ' + error.message, false);
+    } finally {
+        // Reativa o botão
+        submitBtn.textContent = 'Cadastrar Condutor';
+        submitBtn.disabled = false;
+        submitBtn.classList.replace('bg-gray-400', 'bg-mv-secondary');
+    }
+}
+
+// Arquitetura Backend
+console.log('A arquitetura deste Frontend está preparada para se comunicar com um Backend em Node.js/Express e um banco de dados MongoDB, enviando os dados do formulário (incluindo a foto) para o endpoint de cadastro.');
